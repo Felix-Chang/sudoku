@@ -206,7 +206,13 @@ class SudokuGenerator:
 	Return: None
     '''
     def remove_cells(self):
-        pass
+        remain = self.removed_cells
+        while remain > 0:
+            x,y  = random.randint(0, self.row_length), random.randint(0, self.row_length)
+            if self.board[y][x] != 0:
+                self.board[y][x] = 0
+                remain -= 1 # if succeeded in replacing a value, check off one required removal
+
 
 '''
 DO NOT CHANGE
@@ -226,7 +232,7 @@ Return: list[list] (a 2D Python list to represent the board)
 def generate_sudoku(size, removed):
     sudoku = SudokuGenerator(size, removed)
     sudoku.fill_values()
-    board = sudoku.get_board()
+    board = sudoku.get_board() # why is there two boards? seems redundant, remove this line?
     sudoku.remove_cells()
     board = sudoku.get_board()
     return board
