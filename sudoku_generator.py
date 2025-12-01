@@ -1,4 +1,4 @@
-import math,random
+import math, random
 
 """
 This was adapted from a GeeksforGeeks article "Program for Sudoku Generator" by Aarti_Rathi and Ankur Trisal
@@ -24,7 +24,7 @@ class SudokuGenerator:
     '''
     def __init__(self, row_length, removed_cells):
         self.row_length = row_length
-        self.removed_cells = removed_cells
+        self.removed_cells = removed_cells # should be an int, and depends on the difficulty: 30, 40 or 50
         self.board = [[0 for x in range(self.row_length)] for y in range(self.row_length)]
         self.box_length = int(math.sqrt(row_length))
 
@@ -46,7 +46,7 @@ class SudokuGenerator:
     '''
     def print_board(self):
         for row in range(self.row_length):
-            print(row)
+            print(self.board[row])
 
     '''
 	Determines if num is contained in the specified row (horizontal) of the board
@@ -59,10 +59,7 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def valid_in_row(self, row, num):
-        for col in range(self.row_length):
-            if self.board[row][col] == num:
-                return False
-        return True
+        return num not in self.board[row]
     '''
 	Determines if num is contained in the specified column (vertical) of the board
     If num is already in the specified col, return False. Otherwise, return True
@@ -112,7 +109,9 @@ class SudokuGenerator:
         row_start = (row//3)*3
         col_start = (col//3)*3
 
-        return self.valid_in_row(row, num) and self.valid_in_col(col, num) and self.valid_in_box(row_start, col_start, num)
+        return (self.valid_in_row(row, num) and 
+                self.valid_in_col(col, num) and 
+                self.valid_in_box(row_start, col_start, num))
 
     '''
     Fills the specified 3x3 box with values
