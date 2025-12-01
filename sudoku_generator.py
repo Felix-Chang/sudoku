@@ -124,7 +124,7 @@ class SudokuGenerator:
 	Return: None
     '''
     def fill_box(self, row_start, col_start):
-        vals = [1,2,3,4,5,6,7,8,9,10]
+        vals = [1,2,3,4,5,6,7,8,9]
         random.shuffle(vals)
 
         for i in range(0,3):
