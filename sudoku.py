@@ -8,7 +8,6 @@ ORANGE = (230, 120, 40)
 DARK_ORANGE = (200, 90, 20)
 BG_GREY = (230, 230, 230)
 
-
 class Cell:
 
     def __init__(self, value, row, col, screen, editable):
@@ -49,11 +48,6 @@ class Cell:
 
     def set_select(self,state):
         self.selected = state
-
-
-
-
-# we need a board class
 
 class Board:
     """
@@ -144,8 +138,6 @@ class Board:
         # This function seems unneeded so im not making it
 
 
-#need main
-
 class Button:
     def __init__(self, x, y, w, h, text, font, screen):
         self.rect = pygame.Rect(x, y, w, h)
@@ -170,6 +162,7 @@ def main():
         pygame.init()
 
         # Screen Settings and Info
+        gameBoard = Board()
         WIDTH, HEIGHT = 540, 600
         SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
         pygame.display.set_caption("Sudoku")
@@ -190,12 +183,36 @@ def main():
         hard_button = Button(170, 440, 200, 50, "HARD", button_font, SCREEN)
 
         while play:
+            mouse_pos = pygame.mouse.get_pos()
+            SCREEN.fill(WHITE)
+
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     play = False
 
             if gameState == "start":
-                pass
+                if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                    if easy_button.is_clicked(mouse_pos):
+                        difficulty = "easy"
+                    elif medium_button.is_clicked(mouse_pos):
+                        difficulty = "medium"
+                    elif hard_button.is_clicked(mouse_pos):
+                        difficulty = "hard"
+
+            # Drawing the buttons
+            if gameState == "start":
+                SCREEN.fill(BG_GREY)
+
+                # Title
+                title_surf = title_font.render("Sudoku", True, BLACK)
+                title_rect = title_surf.get_rect(center=(WIDTH // 2, 180))
+                SCREEN.blit(title_surf, title_rect)
+
+                # Buttons
+                easy_button.draw(mouse_pos)
+                medium_button.draw(mouse_pos)
+                hard_button.draw(mouse_pos)
+
 
     finally:
         pygame.quit()
