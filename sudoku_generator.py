@@ -44,7 +44,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
-    def print_board(self):
+    def print_board(self): #DEBUG COMMAND LINE OUTPUT, not final pygame screen output.
         for row in range(self.row_length):
             print(self.board[row])
 
@@ -212,7 +212,6 @@ class SudokuGenerator:
                 self.board[y][x] = 0
                 remain -= 1 # if succeeded in replacing a value, check off one required removal
 
-
 '''
 DO NOT CHANGE
 Provided for students
@@ -231,7 +230,7 @@ Return: list[list] (a 2D Python list to represent the board)
 def generate_sudoku(size, removed):
     sudoku = SudokuGenerator(size, removed)
     sudoku.fill_values()
-    board = sudoku.get_board() # why is there two boards? seems redundant, remove this line?
+    board = sudoku.get_board() # why are there two boards? seems redundant, remove this line?
     sudoku.remove_cells()
     board = sudoku.get_board()
     return board
