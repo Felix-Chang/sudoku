@@ -1,4 +1,4 @@
-import math,random
+import math,random, pygame
 
 """
 This was adapted from a GeeksforGeeks article "Program for Sudoku Generator" by Aarti_Rathi and Ankur Trisal
@@ -25,6 +25,7 @@ class SudokuGenerator:
     def __init__(self, row_length, removed_cells):
         self.row_length = row_length
         self.removed_cells = removed_cells
+        self.screen = pygame.display.set_mode((640,640)) # CHANGE THESE VALUES
         self.board = [[0 for x in range(self.row_length)] for y in range(self.row_length)]
         self.box_length = int(math.sqrt(row_length))
 
@@ -44,7 +45,7 @@ class SudokuGenerator:
 	Parameters: None
 	Return: None
     '''
-    def print_board(self):
+    def print_board(self): #DEBUG COMMAND LINE OUTPUT, not final pygame screen output.
         for row in range(self.row_length):
             print(row)
 
@@ -214,6 +215,55 @@ class SudokuGenerator:
                 remain -= 1 # if succeeded in replacing a value, check off one required removal
 
 
+class Cell:
+    """
+    TODO:
+    make a way to tell whether or not the cell is randomly generated
+    Make it easy for UI team to switch between sketched and "regular" number display easily
+    """
+    def __init__(self, row, col, screen, value = 0):
+        self.value = value
+        self.row = row
+        self.col = col
+        self.screen = screen
+        self.sketched = False # idea on how to differentiate sketched vs not sketched? UI team can change
+
+    def set_value(self): # becuase its just updating a sketched into not sketched, dont need new value
+        self.sketched = False
+
+    def set_sketch_value(self, value):
+        self.value = value
+        self.sketched = True
+
+    def draw(self):
+        # UI team probably should do this, but ill put some code here for basics, please modify
+        if self.value != 0:
+            return self.value
+        return None
+
+class Board:
+    """
+    BIG THING TO REMEMBER: this is not containing the board, this is modifying the board in the main method outside of the classes.
+    i.e both the Sudokugenerator and Board classes modify the same list directly.
+    TODO:
+
+    """
+
+    def __init__(self, width, height, screen, diff):
+        self.width = width
+        self.height = height
+        self.screen = screen
+        self.difficulty = diff
+
+    def draw(self):
+        # UI team pls do this idk pygame
+        # draws the grid, with bolder lines for 3x3s, and draw all cells
+        pass
+
+    def select(self, row, col):
+        # de-select all cells, then re-select the one at the location
+        pass
+
 '''
 DO NOT CHANGE
 Provided for students
@@ -232,7 +282,7 @@ Return: list[list] (a 2D Python list to represent the board)
 def generate_sudoku(size, removed):
     sudoku = SudokuGenerator(size, removed)
     sudoku.fill_values()
-    board = sudoku.get_board() # why is there two boards? seems redundant, remove this line?
+    board = sudoku.get_board() # why are there two boards? seems redundant, remove this line?
     sudoku.remove_cells()
     board = sudoku.get_board()
     return board
