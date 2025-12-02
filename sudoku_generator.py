@@ -207,7 +207,7 @@ class SudokuGenerator:
     def remove_cells(self):
         remain = self.removed_cells
         while remain > 0:
-            x,y  = random.randint(0, self.row_length), random.randint(0, self.row_length)
+            x,y  = random.randint(0, self.row_length - 1), random.randint(0, self.row_length - 1)
             if self.board[y][x] != 0:
                 self.board[y][x] = 0
                 remain -= 1 # if succeeded in replacing a value, check off one required removal
@@ -235,5 +235,3 @@ def generate_sudoku(size, removed):
     sudoku.remove_cells()
     board = sudoku.get_board()
     return board
-
-generate_sudoku(9, (81-30))
