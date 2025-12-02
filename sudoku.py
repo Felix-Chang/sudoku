@@ -133,6 +133,8 @@ class Board:
 
     #def find_empty(self):
         # This function seems dumb so im not making it
+
+
 #need main
 
 
