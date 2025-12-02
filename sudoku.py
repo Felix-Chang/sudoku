@@ -157,12 +157,12 @@ class Button:
     def is_clicked(self, mouse_pos):
         return self.rect.collidepoint(mouse_pos)    
 
+
 def main():
     try:
         pygame.init()
 
         # Screen Settings and Info
-        gameBoard = Board()
         WIDTH, HEIGHT = 540, 600
         SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
         pygame.display.set_caption("Sudoku")
@@ -190,8 +190,7 @@ def main():
                 if event.type == pygame.QUIT:
                     play = False
 
-            if gameState == "start":
-                if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                if gameState == "start" and event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                     if easy_button.is_clicked(mouse_pos):
                         difficulty = "easy"
                     elif medium_button.is_clicked(mouse_pos):
@@ -213,6 +212,7 @@ def main():
                 medium_button.draw(mouse_pos)
                 hard_button.draw(mouse_pos)
 
+            pygame.display.flip()
 
     finally:
         pygame.quit()
