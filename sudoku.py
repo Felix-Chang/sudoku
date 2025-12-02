@@ -1,10 +1,7 @@
 import pygame
-
-
+import sys
 
 class Cell:
-
-
 
     def __init__(self, value, row, col, screen, editable):
         self.value = value
@@ -136,3 +133,27 @@ class Board:
 #need main
 
 
+def main():
+    try:
+        pygame.init()
+
+        WIDTH, HEIGHT = 540, 600
+        SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
+        pygame.display.set_caption("Sudoku")
+
+
+        WHITE = (255, 255, 255)
+        BLACK = (0, 0, 0)
+        ORANGE = (230, 120, 40)
+        DARK_ORANGE = (200, 90, 20)
+        BG_GREY = (230, 230, 230)
+
+
+        TITLE_FONT = pygame.font.SysFont("arial", 60, bold=True)
+        SUBTITLE_FONT = pygame.font.SysFont("arial", 30, bold=True)
+        BUTTON_FONT = pygame.font.SysFont("arial", 24, bold=True)
+
+    finally:
+        pygame.quit()
+
+main()
