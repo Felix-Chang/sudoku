@@ -1,10 +1,7 @@
 import pygame
-
-
+from sudoku_generator import generate_sudoku
 
 class Cell:
-
-
 
     def __init__(self, value, row, col, screen):
         self.value = value
@@ -89,6 +86,26 @@ class Board:
 
 
 
-#need main
+def main():
+    try: 
+        pygame.init()
+
+        # Start Screen
 
 
+        # Grid info
+        height = 600
+        width = 540
+        screen = pygame.display.set_mode((width, height))
+
+
+        # Gameplay
+        play = True
+        while play:
+            pass
+    
+    finally:
+        pygame.quit()
+
+
+main()
