@@ -68,7 +68,19 @@ class Board:
     def draw(self):
         # UI team pls do this idk pygame
         # draws the grid, with bolder lines for 3x3s, and draw all cells
-        pass
+        cellsize = self.width/9
+        for i in range(10):
+            if i % 3 == 0:
+                thickness = 4
+            else:
+                thickness = 1
+        pygame.draw.line(self.screen, (0, 0, 0), (0, i * cellsize), (self.width, i * cellsize), thickness)
+        pygame.draw.line(self.screen, (0, 0, 0), (i * cellsize, 0), (i * cellsize, self.height), thickness)
+
+        for i in range(9):
+            for j in range(9):
+                self.cells[i][j].draw()
+
 
     def select(self, row, col):
         self.board[self.currentY][self.currentX].set_select(False)
