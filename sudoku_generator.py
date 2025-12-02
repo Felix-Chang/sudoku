@@ -1,4 +1,4 @@
-import math,random, pygame
+import math, random
 
 """
 This was adapted from a GeeksforGeeks article "Program for Sudoku Generator" by Aarti_Rathi and Ankur Trisal
@@ -24,8 +24,7 @@ class SudokuGenerator:
     '''
     def __init__(self, row_length, removed_cells):
         self.row_length = row_length
-        self.removed_cells = removed_cells
-        self.screen = pygame.display.set_mode((640,640)) # CHANGE THESE VALUES
+        self.removed_cells = removed_cells # should be an int, and depends on the difficulty: 30, 40 or 50
         self.board = [[0 for x in range(self.row_length)] for y in range(self.row_length)]
         self.box_length = int(math.sqrt(row_length))
 
@@ -47,7 +46,7 @@ class SudokuGenerator:
     '''
     def print_board(self): #DEBUG COMMAND LINE OUTPUT, not final pygame screen output.
         for row in range(self.row_length):
-            print(row)
+            print(self.board[row])
 
     '''
 	Determines if num is contained in the specified row (horizontal) of the board
@@ -60,10 +59,7 @@ class SudokuGenerator:
 	Return: boolean
     '''
     def valid_in_row(self, row, num):
-        for col in range(self.row_length):
-            if self.board[row][col] == num:
-                return False
-        return True
+        return num not in self.board[row]
     '''
 	Determines if num is contained in the specified column (vertical) of the board
     If num is already in the specified col, return False. Otherwise, return True
@@ -113,7 +109,9 @@ class SudokuGenerator:
         row_start = (row//3)*3
         col_start = (col//3)*3
 
-        return self.valid_in_row(row, num) and self.valid_in_col(col, num) and self.valid_in_box(row_start, col_start, num)
+        return (self.valid_in_row(row, num) and 
+                self.valid_in_col(col, num) and 
+                self.valid_in_box(row_start, col_start, num))
 
     '''
     Fills the specified 3x3 box with values
@@ -126,7 +124,7 @@ class SudokuGenerator:
 	Return: None
     '''
     def fill_box(self, row_start, col_start):
-        vals = [1,2,3,4,5,6,7,8,9,10]
+        vals = [1,2,3,4,5,6,7,8,9]
         random.shuffle(vals)
 
         for i in range(0,3):
@@ -209,60 +207,10 @@ class SudokuGenerator:
     def remove_cells(self):
         remain = self.removed_cells
         while remain > 0:
-            x,y  = random.randint(0, self.row_length), random.randint(0, self.row_length)
+            x,y  = random.randint(0, self.row_length - 1), random.randint(0, self.row_length - 1)
             if self.board[y][x] != 0:
                 self.board[y][x] = 0
                 remain -= 1 # if succeeded in replacing a value, check off one required removal
-
-
-class Cell:
-    """
-    TODO:
-    make a way to tell whether or not the cell is randomly generated
-    Make it easy for UI team to switch between sketched and "regular" number display easily
-    """
-    def __init__(self, row, col, screen, value = 0):
-        self.value = value
-        self.row = row
-        self.col = col
-        self.screen = screen
-        self.sketched = False # idea on how to differentiate sketched vs not sketched? UI team can change
-
-    def set_value(self): # becuase its just updating a sketched into not sketched, dont need new value
-        self.sketched = False
-
-    def set_sketch_value(self, value):
-        self.value = value
-        self.sketched = True
-
-    def draw(self):
-        # UI team probably should do this, but ill put some code here for basics, please modify
-        if self.value != 0:
-            return self.value
-        return None
-
-class Board:
-    """
-    BIG THING TO REMEMBER: this is not containing the board, this is modifying the board in the main method outside of the classes.
-    i.e both the Sudokugenerator and Board classes modify the same list directly.
-    TODO:
-
-    """
-
-    def __init__(self, width, height, screen, diff):
-        self.width = width
-        self.height = height
-        self.screen = screen
-        self.difficulty = diff
-
-    def draw(self):
-        # UI team pls do this idk pygame
-        # draws the grid, with bolder lines for 3x3s, and draw all cells
-        pass
-
-    def select(self, row, col):
-        # de-select all cells, then re-select the one at the location
-        pass
 
 '''
 DO NOT CHANGE
