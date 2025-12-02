@@ -1,5 +1,12 @@
 import pygame, math
-import sys
+from sudoku_generator import generate_sudoku
+
+# Colors
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+ORANGE = (230, 120, 40)
+DARK_ORANGE = (200, 90, 20)
+BG_GREY = (230, 230, 230)
 
 
 class Cell:
@@ -139,26 +146,56 @@ class Board:
 
 #need main
 
+class Button:
+    def __init__(self, x, y, w, h, text, font, screen):
+        self.rect = pygame.Rect(x, y, w, h)
+        self.text = text
+        self.font = font
+        self.screen = screen
+
+    def draw(self, mouse_pos): 
+        color = DARK_ORANGE if self.rect.collidepoint(mouse_pos) else ORANGE
+        pygame.draw.rect(self.screen, color, self.rect, border_radius=10) # fills button color
+        pygame.draw.rect(self.screen, BLACK, self.rect, 2, border_radius=10) # creates button border
+
+        text_surf = self.font.render(self.text, True, WHITE) # renders text
+        text_rect = text_surf.get_rect(center=self.rect.center) # centers text
+        self.screen.blit(text_surf, text_rect)
+
+    def is_clicked(self, mouse_pos):
+        return self.rect.collidepoint(mouse_pos)    
 
 def main():
     try:
         pygame.init()
 
+        # Screen Settings and Info
         WIDTH, HEIGHT = 540, 600
         SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
         pygame.display.set_caption("Sudoku")
 
-
-        WHITE = (255, 255, 255)
-        BLACK = (0, 0, 0)
-        ORANGE = (230, 120, 40)
-        DARK_ORANGE = (200, 90, 20)
-        BG_GREY = (230, 230, 230)
+         # Fonts
+        title_font = pygame.font.Font(None, 64)
+        button_font = pygame.font.Font(None, 36)
 
 
-        TITLE_FONT = pygame.font.SysFont("arial", 60, bold=True)
-        SUBTITLE_FONT = pygame.font.SysFont("arial", 30, bold=True)
-        BUTTON_FONT = pygame.font.SysFont("arial", 24, bold=True)
+        # Gameplay
+        gameState = "start"
+        difficulty = None
+        play = True
+
+        # Buttons
+        easy_button = Button(170, 300, 200, 50, "EASY", button_font, SCREEN)
+        medium_button = Button(170, 370, 200, 50, "MEDIUM", button_font, SCREEN)
+        hard_button = Button(170, 440, 200, 50, "HARD", button_font, SCREEN)
+
+        while play:
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    play = False
+
+            if gameState == "start":
+                pass
 
     finally:
         pygame.quit()
