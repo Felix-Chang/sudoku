@@ -122,7 +122,7 @@ class Board:
 
     def update_board(self):
         # display all the cell values? someone else do this lol
-        pass
+        self.draw()
 
     def check_board(self):
         for row in range(len(self.board)):
@@ -132,7 +132,7 @@ class Board:
         return True
 
     #def find_empty(self):
-        # This function seems dumb so im not making it
+        # This function seems unneeded so im not making it
 
 
 #need main
