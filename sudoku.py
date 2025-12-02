@@ -41,6 +41,9 @@ class Cell:
         if self.selected:
             pygame.draw.rect(self.screen, (255, 0, 0), (x, y, cellSize, cellSize), 2)
 
+    def set_select(self,state):
+        self.selected = state
+
 
 
 
@@ -58,13 +61,9 @@ class Board:
         self.width = width
         self.height = height
         self.screen = screen
-        self.board = []
-        for i in range(height):
-            temp = []
-            for l in range(width):
-                temp.append(Cell(inputboard[i][l], i, l, self.screen))
-            self.board.append(temp)
-
+        self.currentX = -1
+        self.currentY = -1
+        self.board = [[Cell(inputboard[y][x], y, x, self.screen, False) for x in range(self.row_length)] for y in range(self.row_length)]
 
     def draw(self):
         # UI team pls do this idk pygame
@@ -72,9 +71,25 @@ class Board:
         pass
 
     def select(self, row, col):
-        # de-select all cells, then re-select the one at the location
-        pass
+        self.board[self.currentY][self.currentX].set_select(False)
+        self.currentX = col
+        self.currentY = row
+        self.board[row][col].set_select(True)
 
+    def click(self,x,y):
+        pass # ill do this in a moment
+
+    def clear(self):
+        cell = self.board[self.currentY][self.currentX]
+        cell.set_cell_value(0)
+        cell.set_sketched_value(0)
+
+    def sketch(self, value):
+        self.board[self.currentY][self.currentX].set_sketched_value(value)
+
+    def place_number(self):
+        cell = self.board[self.currentY][self.currentX]
+        cell.set_cell_value(cell.sketched_value)
 
 
 #need main
