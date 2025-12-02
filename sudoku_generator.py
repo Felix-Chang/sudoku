@@ -230,7 +230,7 @@ Return: list[list] (a 2D Python list to represent the board)
 def generate_sudoku(size, removed):
     sudoku = SudokuGenerator(size, removed)
     sudoku.fill_values()
-    board = sudoku.get_board() # why are there two boards? seems redundant, remove this line?
+    solution = sudoku.get_board() # why are there two boards? seems redundant, remove this line?
     sudoku.remove_cells()
     board = sudoku.get_board()
-    return board
+    return solution, board
