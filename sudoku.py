@@ -6,13 +6,14 @@ class Cell:
 
 
 
-    def __init__(self, value, row, col, screen):
+    def __init__(self, value, row, col, screen, editable):
         self.value = value
         self.row = row
         self.col = col
         self.screen = screen
         self.sketched_value = 0
         self.selected = False
+        self.editable = editable
 
     def set_cell_value(self, value):
         self.value = value
@@ -57,13 +58,15 @@ class Board:
 
     """
 
-    def __init__(self, width, height, screen, inputboard):
+    def __init__(self, width, height, screen, inputboard, solution):
         self.width = width
         self.height = height
         self.screen = screen
         self.currentX = -1
         self.currentY = -1
-        self.board = [[Cell(inputboard[y][x], y, x, self.screen, False) for x in range(self.row_length)] for y in range(self.row_length)]
+        self.board = [[Cell(inputboard[y][x], y, x, self.screen, False) for x in range(self.width)] for y in range(self.height)]
+        self.original_board = self.board # dont edit this one, for resetting
+        self.solution = solution
 
     def draw(self):
         # UI team pls do this idk pygame
@@ -74,12 +77,12 @@ class Board:
                 thickness = 4
             else:
                 thickness = 1
-        pygame.draw.line(self.screen, (0, 0, 0), (0, i * cellsize), (self.width, i * cellsize), thickness)
-        pygame.draw.line(self.screen, (0, 0, 0), (i * cellsize, 0), (i * cellsize, self.height), thickness)
+            pygame.draw.line(self.screen, (0, 0, 0), (0, i * cellsize), (self.width, i * cellsize), thickness)
+            pygame.draw.line(self.screen, (0, 0, 0), (i * cellsize, 0), (i * cellsize, self.height), thickness)
 
         for i in range(9):
             for j in range(9):
-                self.cells[i][j].draw()
+                self.board[i][j].draw()
 
 
     def select(self, row, col):
@@ -93,17 +96,43 @@ class Board:
 
     def clear(self):
         cell = self.board[self.currentY][self.currentX]
-        cell.set_cell_value(0)
-        cell.set_sketched_value(0)
+        if cell.editable:
+            cell.set_cell_value(0)
+            cell.set_sketched_value(0)
 
     def sketch(self, value):
-        self.board[self.currentY][self.currentX].set_sketched_value(value)
+        if self.board[self.currentY][self.currentX].editable:
+            self.board[self.currentY][self.currentX].set_sketched_value(value)
 
     def place_number(self):
         cell = self.board[self.currentY][self.currentX]
-        cell.set_cell_value(cell.sketched_value)
+        if cell.editable:
+            cell.set_cell_value(cell.sketched_value)
 
+    def reset_to_original(self):
+        self.board = self.original_board
 
+    def is_full(self):
+        for row in range(len(self.board)):
+            for col in range(len(self.board[row])):
+                if self.board[row][col].value == 0:
+                    return False
+
+        return True #check_board for valid when get here
+
+    def update_board(self):
+        # display all the cell values? someone else do this lol
+        pass
+
+    def check_board(self):
+        for row in range(len(self.board)):
+            for col in range(len(self.board[row])):
+                if self.board[row][col].value != self.solution[row][col].value:
+                    return False
+        return True
+
+    #def find_empty(self):
+        # This function seems dumb so im not making it
 #need main
 
 
