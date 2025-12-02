@@ -165,6 +165,8 @@ def main():
         # Screen Settings and Info
         WIDTH, HEIGHT = 540, 600
         SCREEN = pygame.display.set_mode((WIDTH, HEIGHT))
+        bg = pygame.image.load("Gemini_Generated_Image_ljo2q2ljo2q2ljo2.png")
+        bg = pygame.transform.scale(bg, (WIDTH, HEIGHT))
         pygame.display.set_caption("Sudoku")
 
          # Fonts
@@ -184,7 +186,7 @@ def main():
 
         while play:
             mouse_pos = pygame.mouse.get_pos()
-            SCREEN.fill(WHITE)
+            SCREEN.blit(bg, (0, 0))
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -200,12 +202,11 @@ def main():
 
             # Drawing the buttons
             if gameState == "start":
-                SCREEN.fill(BG_GREY)
+                
 
                 # Title
-                title_surf = title_font.render("Sudoku", True, BLACK)
-                title_rect = title_surf.get_rect(center=(WIDTH // 2, 180))
-                SCREEN.blit(title_surf, title_rect)
+                
+                
 
                 # Buttons
                 easy_button.draw(mouse_pos)
