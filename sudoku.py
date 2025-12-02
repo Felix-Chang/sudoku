@@ -1,4 +1,4 @@
-import pygame
+import pygame, math
 
 
 
@@ -65,7 +65,9 @@ class Board:
         self.currentX = -1
         self.currentY = -1
         self.board = [[Cell(inputboard[y][x], y, x, self.screen, False) for x in range(self.width)] for y in range(self.height)]
-        self.original_board = self.board # dont edit this one, for resetting
+        self.original_board = []
+        for i in self.board:
+            self.original_board.append(i)
         self.solution = solution
 
     def draw(self):
@@ -92,7 +94,9 @@ class Board:
         self.board[row][col].set_select(True)
 
     def click(self,x,y):
-        pass # ill do this in a moment
+        # size is 540
+        return (math.floor(x/self.width), math.floor(y/self.height))
+        # this feels too simple but ig that makes sense
 
     def clear(self):
         cell = self.board[self.currentY][self.currentX]
@@ -122,7 +126,7 @@ class Board:
 
     def update_board(self):
         # display all the cell values? someone else do this lol
-        pass
+        self.draw()
 
     def check_board(self):
         for row in range(len(self.board)):
@@ -132,7 +136,9 @@ class Board:
         return True
 
     #def find_empty(self):
-        # This function seems dumb so im not making it
+        # This function seems unneeded so im not making it
+
+
 #need main
 
 
