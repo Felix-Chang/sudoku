@@ -18,7 +18,6 @@ class Cell:
         self.value = value
 
     def set_sketched_value(self, value):
-
         self.sketched_value = value
 
     def draw(self):
@@ -46,6 +45,35 @@ class Cell:
 
 
 # we need a board class
+
+class Board:
+    """
+    contains board object, full of little cells
+
+    TODO:
+
+    """
+
+    def __init__(self, width, height, screen, inputboard):
+        self.width = width
+        self.height = height
+        self.screen = screen
+        self.board = []
+        for i in range(height):
+            temp = []
+            for l in range(width):
+                temp.append(Cell(inputboard[i][l], i, l, self.screen))
+            self.board.append(temp)
+
+
+    def draw(self):
+        # UI team pls do this idk pygame
+        # draws the grid, with bolder lines for 3x3s, and draw all cells
+        pass
+
+    def select(self, row, col):
+        # de-select all cells, then re-select the one at the location
+        pass
 
 
 
