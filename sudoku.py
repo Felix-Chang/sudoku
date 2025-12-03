@@ -140,33 +140,15 @@ class Board:
         self.draw()
 
     def check_board(self): # least favorite function
-        for row in range(self.width):
-            for col in range(self.height):
-                for num in range(1,10):
-                    if not self.is_valid(row, col, num):
-                        return False
-        return True
-
-    def is_valid(self, row, col, num): # can't use SudokuGenerator's version because it's randomized each time and we dont have access to the un-removed one so brute force yay
-        row_start = (row // 3) * 3
-        col_start = (col // 3) * 3
-
-        return (self.valid_in_row(row, num) and
-                self.valid_in_col(col, num) and
-                self.valid_in_box(row_start, col_start, num))
-    def valid_in_box(self, row_start, col_start, num):
-        for i in range(3):
-            for j in range(3):
-                if self.board[row_start+i][col_start+j] == num:
-                    return False
-        return True
-    def valid_in_col(self, col, num):
-        for row in range(self.width):
-            if self.board[row][col] == num:
+        model= {1, 2, 3, 4, 5, 6, 7, 8, 9}
+        for row in range(self.height):
+            cache = set()
+            for col in range(self.width):
+                cache.add(self.board[row][col].value)
+            if cache != model: # doesn't need to be sorted
                 return False
         return True
-    def valid_in_row(self, row, num):
-        return num not in self.board[row]
+
     #def find_empty(self):
         # This function seems unneeded so im not making it
 
@@ -233,7 +215,7 @@ def main():
                 if gameState == "start":
                     if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
                         if easy_button.is_clicked(mouse_pos):
-                            inputboard = generate_sudoku(9, 3)
+                            inputboard = generate_sudoku(9, 30)
                             board = Board(9, 9, screen, inputboard)
                             gameState = "running"
                         elif medium_button.is_clicked(mouse_pos):
