@@ -1,5 +1,3 @@
-import copy
-
 import pygame, math
 
 from sudoku_generator import *
