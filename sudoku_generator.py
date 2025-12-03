@@ -109,8 +109,8 @@ class SudokuGenerator:
         row_start = (row//3)*3
         col_start = (col//3)*3
 
-        return (self.valid_in_row(row, num) and 
-                self.valid_in_col(col, num) and 
+        return (self.valid_in_row(row, num) and
+                self.valid_in_col(col, num) and
                 self.valid_in_box(row_start, col_start, num))
 
     '''
@@ -230,7 +230,7 @@ Return: list[list] (a 2D Python list to represent the board)
 def generate_sudoku(size, removed):
     sudoku = SudokuGenerator(size, removed)
     sudoku.fill_values()
-    solution = sudoku.get_board() # why are there two boards? seems redundant, remove this line?
+    board = sudoku.get_board() # why are there two boards? seems redundant, remove this line?
     sudoku.remove_cells()
     board = sudoku.get_board()
-    return solution, board
+    return board
